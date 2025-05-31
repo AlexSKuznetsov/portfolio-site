@@ -10,22 +10,22 @@
     "astro": "astro"
   },
   "devDependencies": {
-    "@astrojs/react": "^3.3.4",
-    "@astrojs/sitemap": "^3.1.5",
-    "@astrojs/tailwind": "^5.1.0",
-    "astro": "^4.8.7",
+    "@astrojs/react": "^4.3.0",
+    "@astrojs/sitemap": "^3.4.0",
+    "astro": "^5.8.1",
     "prettier": "^3.2.5",
     "prettier-plugin-astro": "^0.13.0",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "tailwindcss": "^4.1.8"
   },
   "dependencies": {
-    "@astrojs/vercel": "^7.6.0",
+    "@astrojs/vercel": "^8.1.4",
     "@astropub/icons": "^0.2.0",
     "@twa-dev/sdk": "^7.0.0",
     "@types/react": "^18.0.17",
     "developer-icons": "^5.3.1",
-    "sharp": "^0.33.4",
+    "sharp": "^0.34.2",
     "simple-icons": "^14.11.0"
   }
 }
