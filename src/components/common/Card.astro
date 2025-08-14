@@ -9,8 +9,8 @@ const { href, title, body } = Astro.props;
 ---
 
 <li class='link-card'>
-  <a href={href} class='block p-4 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-all duration-200'>
-    <h2 class='inline-flex items-center gap-1 font-bold text-md text-slate-200 group'>
+  <a href={href} class='group block p-4 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-all duration-200'>
+    <h2 class='inline-flex items-center gap-1 font-bold text-md text-slate-200 transition-colors duration-200 group-hover:!text-white'>
       {title}
       <span class='opacity-0 group-hover:opacity-100 transition-opacity duration-200'>&rarr;</span>
     </h2>
@@ -65,9 +65,8 @@ const { href, title, body } = Astro.props;
     background-position: 0;
   }
 
-  .link-card:is(:hover, :focus-within) h2 {
-    color: #4f39fa;
-  }
+  /* Keep title color controlled by Tailwind; avoid forced purple on hover */
+  .link-card:is(:hover, :focus-within) h2 { color: inherit; }
 
   .link-card:is(:hover, :focus-within) h2 span {
     will-change: transform;

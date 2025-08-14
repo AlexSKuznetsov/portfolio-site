@@ -105,38 +105,44 @@ const categoryTitles = {
 
 export default function TechnologiesComponent() {
   return (
-    <section className="my-16 max-w-4xl mx-auto px-4">
-      <h2 className="text-3xl font-bold text-slate-200 mb-12 text-center">My tech stack</h2>
+    <section className="my-20 max-w-5xl mx-auto px-4 sm:px-6">
+      <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-100 mb-10 text-center">My tech stack</h2>
       
-      <div className="space-y-12">
+      <div className="space-y-10">
         {categories.map(category => {
           const categoryTechs = technologies.filter(tech => tech.category === category);
           return categoryTechs.length > 0 && (
-            <div key={category} className="bg-slate-800/50 rounded-xl p-8 backdrop-blur-sm shadow-xl shadow-slate-900/10">
-              <div className="flex items-center space-x-3 mb-6">
-                <h3 className="text-xl font-semibold text-slate-200">{categoryTitles[category]}</h3>
-                <div className="h-px flex-grow bg-slate-700/50"></div>
+            <div key={category} className="bg-slate-900/40 border border-slate-700/40 rounded-2xl p-6 sm:p-8 backdrop-blur supports-[backdrop-filter]:bg-slate-900/30 transition hover:border-slate-600/50 hover:ring-1 hover:ring-slate-500/20">
+              <div className="flex items-center gap-3 mb-5">
+                <h3 className="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight">{categoryTitles[category]}</h3>
+                <div className="h-px flex-grow bg-slate-700/30"></div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6">
                 {categoryTechs.map((tech) => {
                   const Icon = tech.icon;
+                  const isDarkIcon = Icon.hex?.toLowerCase?.() === '000000';
+                  const iconColor = isDarkIcon ? '#E5E7EB' : `#${Icon.hex}`; // slate-200 for dark icons
+                  const tileBgClasses = isDarkIcon
+                    ? 'bg-slate-800/70 border-slate-700/50'
+                    : 'bg-slate-900/60 border-slate-700/40';
                   return (
-                    <div key={tech.name} className="flex flex-col items-center transform transition-all duration-200 hover:scale-105 group">
+                    <div key={tech.name} className="group relative flex flex-col items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400/40">
   <Popover text={tech.business}>
-    <div className="w-14 h-14 flex items-center justify-center bg-slate-700/50 rounded-lg p-2.5 transition-all duration-200 hover:bg-slate-600/50 hover:shadow-lg hover:shadow-slate-900/20">
+    <div className={`w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center ${tileBgClasses} border rounded-xl p-3 transition-all duration-200 hover:-translate-y-1 hover:brightness-110 hover:shadow-lg hover:shadow-slate-900/30 hover:border-slate-600/50 focus-within:ring-2 focus-within:ring-slate-400/30`}>
       <svg
         role="img"
         viewBox="0 0 24 24"
         xmlns="http://www.w3.org/2000/svg"
-        className={`w-9 h-9 text-slate-200 transition-colors duration-200 group-hover:text-[#${Icon.hex}]`}
+        className={"w-9 h-9 sm:w-10 sm:h-10 text-slate-200"}
+        style={{ color: iconColor }}
         fill="currentColor"
       >
         <path d={Icon.path} />
       </svg>
     </div>
   </Popover>
-  <span className="mt-3 text-sm text-slate-300 text-center group-hover:text-slate-200">{tech.name}</span>
+  <span className="mt-2.5 text-sm font-medium text-slate-300 text-center transition-colors group-hover:text-slate-100">{tech.name}</span>
 </div>
                   );
                 })}
