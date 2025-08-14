@@ -9,23 +9,28 @@
     "preview": "astro preview",
     "astro": "astro"
   },
+  "engines": {
+    "node": ">=18.18.0"
+  },
   "devDependencies": {
-    "@astrojs/react": "^3.3.4",
-    "@astrojs/sitemap": "^3.1.5",
-    "@astrojs/tailwind": "^5.1.0",
-    "astro": "^4.8.7",
-    "prettier": "^3.2.5",
-    "prettier-plugin-astro": "^0.13.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "@astrojs/react": "^4.3.0",
+    "@astrojs/sitemap": "^3.4.2",
+    "@astrojs/tailwind": "^6.0.2",
+    "@types/react": "^19.1.10",
+    "astro": "^5.12.9",
+    "prettier": "^3.6.2",
+    "prettier-plugin-astro": "^0.14.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
   },
   "dependencies": {
-    "@astrojs/vercel": "^7.6.0",
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/vercel": "^8.2.5",
     "@astropub/icons": "^0.2.0",
-    "@twa-dev/sdk": "^7.0.0",
-    "@types/react": "^18.0.17",
-    "developer-icons": "^5.3.1",
-    "sharp": "^0.33.4",
-    "simple-icons": "^14.11.0"
+    "@twa-dev/sdk": "^8.0.2",
+    "developer-icons": "^6.0.2",
+    "sharp": "^0.34.3",
+    "simple-icons": "14.11.0",
+    "typescript": "^5.9.2"
   }
 }
