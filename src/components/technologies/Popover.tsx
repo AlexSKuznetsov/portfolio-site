@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useId } from 'react';
 import type { ReactNode } from 'react';
 
 interface PopoverProps {
@@ -9,14 +9,25 @@ interface PopoverProps {
 const Popover: React.FC<PopoverProps> = ({ text, children }) => {
   const [isHovered, setIsHovered] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const tooltipId = useId();
 
   const handleMouseEnter = () => {
     setIsHovered(true);
-    console.log('Popover hovered');
   };
 
   const handleMouseLeave = () => {
     setIsHovered(false);
+  };
+
+  const handleKeyDown: React.KeyboardEventHandler<HTMLDivElement> = (e) => {
+    if (e.key === 'Escape') {
+      setIsHovered(false);
+      return;
+    }
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setIsHovered((v) => !v);
+    }
   };
 
   return (
@@ -27,6 +38,11 @@ const Popover: React.FC<PopoverProps> = ({ text, children }) => {
       onMouseLeave={handleMouseLeave}
       onFocus={handleMouseEnter}
       onBlur={handleMouseLeave}
+      onKeyDown={handleKeyDown}
+      role="button"
+      aria-haspopup="true"
+      aria-expanded={isHovered}
+      aria-describedby={tooltipId}
       tabIndex={0}
     >
       <div className="cursor-pointer">
@@ -35,6 +51,9 @@ const Popover: React.FC<PopoverProps> = ({ text, children }) => {
       
       {/* Tooltip/Popover content */}
       <div 
+        id={tooltipId}
+        role="tooltip"
+        aria-hidden={!isHovered}
         className="absolute z-50 min-w-[180px] max-w-xs p-3 rounded-lg bg-slate-900/90 text-slate-100 text-sm shadow-lg border border-slate-700 left-1/2 -translate-x-1/2 mt-2 transition-all duration-200 backdrop-blur-sm"
         style={{
           opacity: isHovered ? 1 : 0,

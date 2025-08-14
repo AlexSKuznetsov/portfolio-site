@@ -6,12 +6,12 @@ import {
   siTailwindcss,
   siPostgresql,
   siGo,
-  siAmazon,
   siAstro,
   siNextdotjs,
   siGraphql,
   siRedis,
-  siThreedotjs
+  siThreedotjs,
+  siAmazon
 } from 'simple-icons/icons';
 
 interface Technology {

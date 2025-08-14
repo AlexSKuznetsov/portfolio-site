@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwind from "@astrojs/tailwind";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
-import vercel from '@astrojs/vercel/static';
+import vercel from '@astrojs/vercel'
 
 
 
@@ -17,6 +17,6 @@ export default defineConfig({
       enabled: true,
     },
   }),
-  site: 'https://alex-porfolio.vercel.app/',
+  site: 'https://alex-portfolio.vercel.app/',
   integrations: [tailwind(), react(), sitemap()]
 });
